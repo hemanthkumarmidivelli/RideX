@@ -322,8 +322,7 @@ fun RideDeck() {
                 Clock()
             }
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                Crossfade(targetState = screen, animationSpec = tween(350), label = "screen") { s ->
-                    when (s) {
+Crossfade<Int>(targetState = screen, animationSpec = tween<Float>(350), label = "screen") { s: Int ->                    when (s) {
                         0 -> Home(ctx, bike) { screen = 1 }
                         1 -> RideScreen(bike, rs)
                         2 -> MusicScreen(ctx)
